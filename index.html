@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weatherly</title>
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero" aria-label="Weather dashboard">
+        <div class="hero__media" aria-hidden="true"></div>
+        <div class="storm-scene" aria-hidden="true">
+          <div class="storm-photo storm-photo--clouds"></div>
+          <div class="storm-photo storm-photo--lightning"></div>
+          <div class="rain-film rain-film--back"></div>
+          <div class="rain-film rain-film--front"></div>
+        </div>
+        <div class="hero__overlay"></div>
+
+        <nav class="topbar" aria-label="Weather controls">
+          <a class="brand" href="#" aria-label="Weatherly home">
+            <span class="brand__mark"></span>
+            <span>Weatherly</span>
+          </a>
+
+          <form class="search" id="searchForm">
+            <label class="sr-only" for="cityInput">Search city</label>
+            <input
+              id="cityInput"
+              name="city"
+              type="search"
+              autocomplete="off"
+              placeholder="Search city"
+              value="Colombo"
+            />
+            <button type="submit" title="Search">
+              <span aria-hidden="true">⌕</span>
+              <span class="sr-only">Search</span>
+            </button>
+          </form>
+
+          <button class="icon-button" id="unitButton" type="button" title="Switch temperature unit">
+            <span id="unitLabel">°C</span>
+          </button>
+        </nav>
+
+        <div class="dashboard">
+          <section class="current-weather" aria-live="polite">
+            <p class="eyebrow" id="updatedLabel">Loading weather</p>
+            <h1 id="placeName">Colombo</h1>
+            <div class="temperature-row">
+              <span id="currentTemp">--</span>
+              <span id="currentUnit">°C</span>
+            </div>
+            <p class="condition" id="conditionText">Finding the sky...</p>
+
+            <div class="metric-strip" aria-label="Current weather details">
+              <article>
+                <span>Wind</span>
+                <strong id="windMetric">--</strong>
+              </article>
+              <article>
+                <span>Humidity</span>
+                <strong id="humidityMetric">--</strong>
+              </article>
+              <article>
+                <span>Rain</span>
+                <strong id="rainMetric">--</strong>
+              </article>
+            </div>
+          </section>
+
+          <aside class="side-panel" aria-label="Forecast">
+            <div class="panel-header">
+              <h2>Today</h2>
+              <span id="todayRange">--</span>
+            </div>
+            <div class="hourly-list" id="hourlyList"></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="forecast-band" aria-label="Seven day forecast">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Outlook</p>
+            <h2>Next 7 days</h2>
+          </div>
+          <button class="location-button" id="locationButton" type="button">
+            <span aria-hidden="true">◎</span>
+            Use my location
+          </button>
+        </div>
+        <div class="daily-grid" id="dailyGrid"></div>
+      </section>
+    </main>
+
+    <template id="hourTemplate">
+      <article class="hour-card">
+        <span class="hour-card__time"></span>
+        <span class="weather-icon"></span>
+        <strong class="hour-card__temp"></strong>
+      </article>
+    </template>
+
+    <template id="dayTemplate">
+      <article class="day-card">
+        <div>
+          <span class="day-card__date"></span>
+          <strong class="day-card__condition"></strong>
+        </div>
+        <span class="weather-icon"></span>
+        <span class="day-card__temp"></span>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
