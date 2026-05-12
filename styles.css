@@ -1,5 +1,7 @@
 :root {
   color-scheme: light;
+  --storm-cloud-photo: url("https://images.unsplash.com/photo-1757189970185-f63cc1ecff10?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=85&w=2400");
+  --storm-lightning-photo: url("https://images.unsplash.com/photo-1763568972598-02eeb63efce1?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=85&w=2400");
   --ink: #102023;
   --muted: #66777b;
   --paper: #f5f7f4;
@@ -64,7 +66,7 @@ button {
   z-index: -2;
   background:
     linear-gradient(90deg, rgba(7, 19, 23, 0.46), rgba(7, 19, 23, 0.08)),
-    url("https://source.unsplash.com/P9buz4Nq2uM/1800x1200") center / cover;
+    var(--storm-cloud-photo) center / cover;
 }
 
 .hero__overlay {
@@ -102,14 +104,14 @@ button {
 .storm-photo--clouds {
   background-image:
     linear-gradient(90deg, rgba(7, 19, 23, 0.32), rgba(7, 19, 23, 0.02)),
-    url("https://source.unsplash.com/P9buz4Nq2uM/1800x1200");
+    var(--storm-cloud-photo);
   animation: photoCloudMove 22s ease-in-out infinite alternate;
 }
 
 .storm-photo--lightning {
   background-image:
     linear-gradient(90deg, rgba(7, 19, 23, 0.28), rgba(7, 19, 23, 0.03)),
-    url("https://source.unsplash.com/HhV8vUbxJdM/1800x1200");
+    var(--storm-lightning-photo);
   opacity: 0;
   animation: realLightning 7s infinite;
 }
